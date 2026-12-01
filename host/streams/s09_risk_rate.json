@@ -1,0 +1,11 @@
+{
+  "thresh": 77,
+  "max_spread": 5,
+  "order_qty": 10,
+  "max_order_sz": 100,
+  "max_pos": 1073741824,
+  "rate_max": 3,
+  "rate_win_us": 1000,
+  "enable": 1,
+  "description": "RATE_MAX 3 per 1000 us: bursts of signals get RATE rejects inside a window, then orders are accepted again in the next window."
+}

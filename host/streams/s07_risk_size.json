@@ -1,0 +1,11 @@
+{
+  "thresh": 77,
+  "max_spread": 5,
+  "order_qty": 101,
+  "max_order_sz": 100,
+  "max_pos": 1073741824,
+  "rate_max": 1000000,
+  "rate_win_us": 1000,
+  "enable": 1,
+  "description": "ORDER_QTY 101 > MAX_ORDER_SZ 100: every order rejected with SIZE only."
+}

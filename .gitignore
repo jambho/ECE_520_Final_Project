@@ -1,0 +1,46 @@
+# ===== Vivado build output (regenerated from the .xpr / write_project_tcl script) =====
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+vivado_pid*.zip
+vivado_pid*.str
+webtalk*
+# Keep: hw/hft_engine/*.xpr, *.srcs/, system_wrapper.xsa, hw/ip_repo/, hw/src/, hw/sim/
+
+# ===== Vitis Classic workspace (sw/, per the implementation guide) =====
+# Only each application's src/ is meant to be committed.
+sw/.metadata/
+sw/RemoteSystemsTempFiles/
+sw/.analytics
+sw/IDE.log
+sw/temp_xsdb_launch_script.tcl
+sw/system_wrapper/
+sw/*_system/
+sw/*/Debug/
+sw/*/Release/
+sw/*/_ide/
+
+# ===== Python (host/) =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ===== OS / editor =====
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+
+# ===== Local tool settings =====
+.claude/settings.local.json
