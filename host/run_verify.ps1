@@ -1,4 +1,4 @@
-# Joint Step C: run every stream s01..s12 (s13 is the latency run) in each mode
+# Run every stream s01..s12 (s13 is the latency run) in each mode
 # and report which runs failed.
 #
 #   powershell -ExecutionPolicy Bypass -File run_verify.ps1

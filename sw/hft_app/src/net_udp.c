@@ -9,6 +9,8 @@
 #include "protocol.h"
 #include "strategy_sw.h"
 #include "pl_driver.h"
+#include "latency.h"
+#include "profile.h"
 
 #define QUOTE_PORT 5001
 
@@ -29,13 +31,37 @@ static void send_reply(struct udp_pcb *pcb, const ip_addr_t *addr, u16_t port,
 
 static const char *config_error(const config_msg_t *c)
 {
-    if (c->mode == MODE_BENCH)              return "mode 99 (micro-benchmarks) is not implemented yet (J6.3)";
-    if (c->mode != MODE_PS && c->mode != MODE_PL) return "unknown mode";
+    if (c->mode != MODE_PS && c->mode != MODE_PL && c->mode != MODE_PROFILE) return "unknown mode";
     if (c->thresh > MAX_THRESH)             return "thresh > 255";
     if (c->order_qty > MAX_QTY_LIMIT)       return "order_qty > 2^30";
     if (c->max_order_sz > MAX_QTY_LIMIT)    return "max_order_sz > 2^30";
     if (c->max_pos > MAX_QTY_LIMIT)         return "max_pos > 2^30";
     return NULL;
+}
+
+/* Mode 98 or 99: send a report, then put back the PL config and clear all state. */
+static void handle_report(struct udp_pcb *pcb, const ip_addr_t *addr, u16_t port,
+                         const config_msg_t *c)
+{
+    uint32_t len;
+    const char *text = (c->mode == MODE_BENCH) ? latency_bench(&len)
+                                               : profile_report(&g_cfg, &len);
+    sw_reset();
+    if (pl_available()) {
+        pl_write_config(&g_cfg);
+        pl_reset();
+    }
+
+    static struct { uint32_t msg_type, seq; char text[1400]; } rep;
+    rep.msg_type = MSG_BENCH_REPORT;
+    rep.seq = c->seq;
+    memcpy(rep.text, text, len);
+    send_reply(pcb, addr, port, &rep, (u16_t)(8 + len));
+
+    /* The ACK goes out after the report, so it doubles as a "finished" signal. */
+    config_msg_t ack = *c;
+    ack.msg_type = MSG_CONFIG_ACK;
+    send_reply(pcb, addr, port, &ack, sizeof ack);
 }
 
 /* Apply a valid config, reset state if asked, and ACK with the config in force. */
@@ -68,6 +94,7 @@ static void handle_config(struct udp_pcb *pcb, const ip_addr_t *addr, u16_t port
 
         if (c->reset_state) {
             sw_reset();
+            profile_reset();
             if (pl_available())
                 pl_reset();
         }
@@ -106,8 +133,10 @@ static void udp_recv_cb(void *arg, struct udp_pcb *pcb, struct pbuf *p,
         XTime_GetTime(&t0);
         if (g_mode == MODE_PS)
             sw_decide(&g_cfg, &q, &out);
-        else
+        else if (g_mode == MODE_PL)
             cycles = pl_decide(&q, &out);
+        else
+            profile_decide(&g_cfg, &q, &out);
         XTime_GetTime(&t1);
 
         decision_msg_t d = { MSG_DECISION, q.seq, out.action, out.reject, out.price,
@@ -120,7 +149,10 @@ static void udp_recv_cb(void *arg, struct udp_pcb *pcb, struct pbuf *p,
         config_msg_t c;
         pbuf_copy_partial(p, &c, sizeof c, 0);
         pbuf_free(p);
-        handle_config(pcb, addr, port, &c);
+        if (c.mode == MODE_BENCH || c.mode == MODE_PROFILE_REPORT)
+            handle_report(pcb, addr, port, &c);
+        else
+            handle_config(pcb, addr, port, &c);
     }
     else {
         pbuf_free(p);

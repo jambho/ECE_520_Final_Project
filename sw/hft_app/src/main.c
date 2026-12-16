@@ -52,6 +52,8 @@
 
 //Nonstandard includes
 #include "net_udp.h"
+#include "pl_driver.h"
+#include "latency.h"
 
 /* defined by each RAW mode application */
 void tcp_fasttmr(void);
@@ -144,6 +146,8 @@ int main()
 #endif
 
 	init_platform();
+	xil_printf("PL check: %s\r\n", pl_check() ? "OK, version 0x48465401":"FAILED");
+	latency_calibrate();
 
 #if LWIP_IPV6==0
 #if LWIP_DHCP==1

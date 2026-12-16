@@ -1,0 +1,17 @@
+# tb_hft_core.v + hft_core.v, Vivado Simulator (xsim) 2023.2, one run per vector file
+# xvlog hw/src/hft_core.v hw/sim/tb_hft_core.v
+# xelab tb_hft_core -s tb_snap -timescale 1ns/1ps --override_timeunit --override_timeprecision
+# xsim tb_snap -R --testplusarg VEC=<vector file>
+PASS (1000 quotes, 5 cycles/decision) -- vectors_s01_balanced.txt
+PASS (1000 quotes, 5 cycles/decision) -- vectors_s02_buy_signal.txt
+PASS (1000 quotes, 5 cycles/decision) -- vectors_s03_sell_signal.txt
+PASS (500 quotes, 5 cycles/decision) -- vectors_s04_threshold_edges.txt
+PASS (1000 quotes, 5 cycles/decision) -- vectors_s05_wide_spread.txt
+PASS (600 quotes, 5 cycles/decision) -- vectors_s06_invalid_quotes.txt
+PASS (500 quotes, 5 cycles/decision) -- vectors_s07_risk_size.txt
+PASS (600 quotes, 5 cycles/decision) -- vectors_s08_risk_position.txt
+PASS (740 quotes, 5 cycles/decision) -- vectors_s09_risk_rate.txt
+PASS (500 quotes, 5 cycles/decision) -- vectors_s10_kill_switch.txt
+PASS (600 quotes, 5 cycles/decision) -- vectors_s11_ts_wrap.txt
+PASS (10000 quotes, 5 cycles/decision) -- vectors_s12_random_fuzz.txt
+PASS (12000 quotes, 5 cycles/decision) -- vectors_s13_latency_run.txt

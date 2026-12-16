@@ -1,0 +1,15 @@
+# Micro-benchmarks, 2026-12-03 15:45
+# BENCH,name,iterations,min ns,mean ns,max ns (raw: timer_overhead is not subtracted)
+BENCH_BEGIN
+BENCH_TICKS_PER_SECOND,333333343
+BENCH_BUILD,optimized
+BENCH,timer_overhead,1000,42.0,42.0,60.0
+BENCH,axi_read,10000,195.0,196.5,417.0
+BENCH,axi_write,10000,228.0,232.1,243.0
+BENCH,axi_write_dsb,10000,249.0,258.0,273.0
+BENCH,pl_quote_writes,10000,984.0,991.5,1038.0
+BENCH,pl_start_poll,10000,381.0,387.0,420.0
+BENCH,pl_result_reads,10000,837.0,846.0,861.0
+BENCH,pl_decide,10000,2115.0,2124.0,2181.0
+BENCH,sw_decide,10000,90.0,120.0,603.0
+BENCH_END

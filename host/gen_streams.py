@@ -1,15 +1,4 @@
-"""Generate the test quote streams s01..s13 and the Verilog test vectors.
-
-Per stream this writes:
-    host/streams/<name>.csv         ts_us,bid_px,bid_sz,ask_px,ask_sz   (header row)
-    host/streams/<name>.json        the config (spec 2.1 fields) + a description
-    hw/sim/vectors_<name>.txt       spec 2.4 format: line 1 = config, then one line per
-                                    quote with the golden expected outputs. Plain integers,
-                                    no comments, no header ($fscanf can't skip them).
-
-Everything is deterministic (fixed seeds), so re-running gives identical files.
-Each stream also has a sanity check that its golden outputs actually exercise
-what the stream is for (e.g. s07 must reject every order with SIZE only).
+"""Generate the test quote streams s01-s13 and the Verilog test vectors.
 
 Usage:
 Generate all streams:
@@ -19,7 +8,7 @@ Generate only the streams whose names start with these prefixes:
 Skip writing hw/sim/:
     python gen_streams.py --no-vectors
 Write hw/sim/vectors_s12_random_fuzz_upto4821.txt (quotes 0..4821), for
-replaying a PS/PL disagreement in the testbench (Joint Step C):
+replaying a PS/PL disagreement in the testbench:
     python gen_streams.py --replay s12_random_fuzz --upto 4821
 """
 

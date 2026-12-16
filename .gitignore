@@ -15,7 +15,7 @@ vivado_pid*.str
 webtalk*
 # Keep: hw/hft_engine/*.xpr, *.srcs/, system_wrapper.xsa, hw/ip_repo/, hw/src/, hw/sim/
 
-# ===== Vitis Classic workspace (sw/, per the implementation guide) =====
+# ===== Vitis Classic workspace (sw/) =====
 # Only each application's src/ is meant to be committed.
 sw/.metadata/
 sw/RemoteSystemsTempFiles/
