@@ -1,5 +1,4 @@
-"""Golden model: a literal Python implementation of the behavioural spec (section 2.1).
-
+"""
 The C baseline (strategy_sw.c) and the Verilog core (hft_core.v) must agree with
 this model bit-for-bit. Only use integer arithmetic, avoid division and floating point.
 

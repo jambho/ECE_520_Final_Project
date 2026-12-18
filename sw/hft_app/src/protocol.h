@@ -3,10 +3,11 @@
 
 #include <stdint.h>
 
-enum { MSG_QUOTE = 1, MSG_CONFIG = 2, MSG_CONFIG_ACK = 3, MSG_DECISION = 4 };
+enum { MSG_QUOTE = 1, MSG_CONFIG = 2, MSG_CONFIG_ACK = 3, MSG_DECISION = 4,
+       MSG_BENCH_REPORT = 5 };  /* msg_type, seq, then plain text; reply to a mode 99 CONFIG */
 enum { ACT_NONE = 0, ACT_BUY = 1, ACT_SELL = 2 };
 enum { REJ_SIZE = 1u << 0, REJ_POS = 1u << 1, REJ_RATE = 1u << 2, REJ_KILL = 1u << 3 };
-enum { MODE_PS = 0, MODE_PL = 1, MODE_BENCH = 99 };
+enum { MODE_PS = 0, MODE_PL = 1, MODE_PROFILE = 2, MODE_PROFILE_REPORT = 98, MODE_BENCH = 99 };
 
 /* Range rule limits from spec 2.1. */
 #define MAX_THRESH     255u

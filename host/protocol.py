@@ -32,6 +32,8 @@ MSG_QUOTE = 1
 MSG_CONFIG = 2
 MSG_CONFIG_ACK = 3
 MSG_DECISION = 4
+# Reply to a mode 99 CONFIG: msg_type, seq, then the benchmark report as plain text.
+MSG_BENCH_REPORT = 5
 
 ACT_NONE = 0
 ACT_BUY = 1
@@ -46,9 +48,12 @@ REJECT_BITS = [(REJ_SIZE, "SIZE"), (REJ_POS, "POSITION"), (REJ_RATE, "RATE"), (R
 
 MODE_PS = 0
 MODE_PL = 1
-# A CONFIG with this mode triggers the J6.3 micro-benchmarks on the board.
+# PS decisions plus CPU performance counters; a CONFIG with mode 98 returns the totals.
+MODE_PROFILE = 2
+MODE_PROFILE_REPORT = 98
+# A CONFIG with this mode triggers the micro-benchmarks on the board.
 MODE_BENCH = 99
-MODE_BY_NAME = {"ps": MODE_PS, "pl": MODE_PL}
+MODE_BY_NAME = {"ps": MODE_PS, "pl": MODE_PL, "profile": MODE_PROFILE}
 
 U32_MAX = 0xFFFFFFFF
 MASK32 = 0xFFFFFFFF

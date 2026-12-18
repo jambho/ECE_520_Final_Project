@@ -1,23 +1,10 @@
 """Exchange simulator: sends a quote stream to the board, checks every decision
 against the golden model, and logs round-trip timing.
 
-Writes results/<stream>_<mode>[_runK].csv, one row per quote:
-    seq, ts_us, bid_px, bid_sz, ask_px, ask_sz,
-    action, reject, price, qty, position,
-    g_action, g_reject, g_price, g_qty, g_position,
-    match, rtt_ns, t_decision_ticks, t_board_ticks, pl_cycles, mode
-
-Never crashes on bad replies: timeouts, wrong lengths, wrong msg_types and stale
-seqs are counted and logged. Exit code 0 only if the config was acknowledged,
-every quote got a valid decision in the requested mode, and there were 0
-mismatches.
-
-Examples (from host/):
+Examples:
     python exchange_sim.py --stream streams/s08_risk_position.csv --mode ps
     python exchange_sim.py --stream s08_risk_position --mode pl
     python exchange_sim.py --stream s13_latency_run --mode pl --warmup 500 --run 2
-    # against fake_board.py on this PC:
-    python exchange_sim.py --stream s01_balanced --mode ps --board-ip 127.0.0.1 --host-ip 127.0.0.1
 """
 
 from __future__ import annotations
